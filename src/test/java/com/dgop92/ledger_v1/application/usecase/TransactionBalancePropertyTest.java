@@ -16,14 +16,8 @@ import java.util.UUID;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.RepeatedTest;
 
-/**
- * Hand-rolled property-based test (no jqwik): repeatedly builds randomized-but-valid {@link
- * PostTransactionCommand}s and asserts every {@link Transaction} accepted by {@link
- * PostTransactionUseCase} has sum(debits) == sum(credits).
- */
 class TransactionBalancePropertyTest {
 
-  /** Fixed seed, logged below, so a failure is reproducible by re-running with this exact seed. */
   private static final long SEED = 20260815_125959L;
 
   private static Random random;
@@ -98,7 +92,6 @@ class TransactionBalancePropertyTest {
     return new PostTransactionCommand(entries, UUID.randomUUID().toString());
   }
 
-  /** Splits {@code total} into {@code parts} positive longs that sum exactly to {@code total}. */
   private static List<Long> splitIntoRandomParts(Random random, long total, int parts) {
     List<Long> amounts = new ArrayList<>(parts);
     long remaining = total;

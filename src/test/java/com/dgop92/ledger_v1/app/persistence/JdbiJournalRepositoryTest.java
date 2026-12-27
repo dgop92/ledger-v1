@@ -25,10 +25,6 @@ import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
-/**
- * Exercises {@code JdbiJournalRepository} against a real Postgres instance provisioned by Quarkus
- * Dev Services (Testcontainers) -- the repository is never mocked here.
- */
 @QuarkusTest
 class JdbiJournalRepositoryTest {
 

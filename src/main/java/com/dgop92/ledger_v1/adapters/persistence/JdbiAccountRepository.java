@@ -11,7 +11,6 @@ import java.util.UUID;
 import org.jdbi.v3.core.Jdbi;
 import org.jdbi.v3.core.mapper.RowMapper;
 
-/** JDBI3-backed implementation of {@link AccountRepository}. */
 public final class JdbiAccountRepository implements AccountRepository {
 
   private static final String INSERT_SQL =

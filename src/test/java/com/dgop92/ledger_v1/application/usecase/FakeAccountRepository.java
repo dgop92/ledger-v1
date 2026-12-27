@@ -7,7 +7,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-/** In-memory {@link AccountRepository} test double, shared across use case unit tests. */
 final class FakeAccountRepository implements AccountRepository {
 
   final List<Account> saved = new ArrayList<>();

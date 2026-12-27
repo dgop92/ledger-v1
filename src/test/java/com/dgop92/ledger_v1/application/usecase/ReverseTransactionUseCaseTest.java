@@ -184,9 +184,7 @@ class ReverseTransactionUseCaseTest {
     AccountId accountA = new AccountId(UUID.randomUUID());
     AccountId accountB = new AccountId(UUID.randomUUID());
 
-    // Two distinct originals whose entries produce shape-identical inverted entries: same
-    // accounts, same amounts, same directions -- differing only by which Transaction they belong
-    // to.
+    // WHY: the two originals must differ only by ID to exercise the payload-hash collision.
     Transaction original1 = postOriginal(accountA, accountB, 500);
     Transaction original2 = postOriginal(accountA, accountB, 500);
 

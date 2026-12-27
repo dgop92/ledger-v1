@@ -6,10 +6,6 @@ import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
-/**
- * The one canonical response payload representing a persisted Transaction, reused by any endpoint
- * returning a Transaction.
- */
 public record TransactionResponse(
     UUID id,
     Instant postedAt,

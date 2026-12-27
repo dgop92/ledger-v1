@@ -7,18 +7,13 @@ import com.dgop92.ledger_v1.domain.transaction.TransactionId;
 import java.util.List;
 import java.util.Optional;
 
-/** Persistence port for the atomic append of a {@link Transaction}. */
 public interface TransactionRepository {
 
-  /**
-   * Atomically persists {@code transaction} and {@code idempotencyKey} in a single database
-   * transaction. On a same-key/same-payload replay, returns the original persisted Transaction
-   * (with its true persisted IDs) instead of inserting a duplicate.
-   */
+  // WHY: callers must be able to retry safely: a replay with the same key and payload returns
+  // the original persisted Transaction instead of inserting a duplicate.
   Transaction append(Transaction transaction, IdempotencyKey idempotencyKey);
 
   Optional<Transaction> findById(TransactionId id);
 
-  /** Returns every Transaction referencing {@code id}, in posting order, unbounded. */
   List<Transaction> findByAccountId(AccountId id);
 }

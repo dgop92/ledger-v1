@@ -9,9 +9,6 @@ import com.dgop92.ledger_v1.domain.port.AccountRepository;
 import com.dgop92.ledger_v1.domain.port.IdGenerator;
 import java.util.Objects;
 
-/**
- * Validates the requested name and account type, assigns an ID, and persists a new {@link Account}.
- */
 public final class CreateAccountUseCase {
 
   private static final int MAX_NAME_LENGTH = 255;
@@ -45,7 +42,7 @@ public final class CreateAccountUseCase {
     return rawName;
   }
 
-  // The client-facing message replaces the parse failure; the cause adds nothing.
+  // WHY: the client-facing message replaces the parse failure; the cause adds nothing.
   @SuppressWarnings("PMD.PreserveStackTrace")
   private AccountType parseAccountType(String rawAccountType) {
     if (rawAccountType == null) {

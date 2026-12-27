@@ -13,6 +13,7 @@ Domain terms: use the exact names in [GLOSSARY.md](GLOSSARY.md). Why key design 
 | Run all tests | `./gradlew test` |
 | Reformat code (Spotless) | `./gradlew spotlessApply` |
 | Static analysis (PMD, report-only, `main`) | `./gradlew pmdMain` — findings print to console and `build/reports/pmd/`; non-blocking, also runs in `build` |
+| Comment ban (custom PMD rule, all Java sources, failing) | `./gradlew pmdComments` — also runs in `build`; rule in `src/lintRules`, tested by `./gradlew lintRulesTest` |
 | Mutation testing (Pitest, advisory, `domain` + `application.usecase`, unit tests only) | `./gradlew pitest` — reports in `build/reports/pitest/` (`index.html`, `mutations.xml`); never fails on survivors, not part of `build`/`check`; `-PpitestTargetClasses=a.B,c.D` restricts it to those classes; to kill a branch's survivors use the `killing-pitest-survivors` skill |
 | Build native executable | `./gradlew build -Dquarkus.native.enabled=true` |
 
@@ -42,6 +43,7 @@ Schema changes go in new Flyway migrations under `src/main/resources/db/migratio
 - **Language:** Java 25 (`sourceCompatibility`/`targetCompatibility` in `build.gradle.kts`)
 - **Build:** Gradle with Kotlin DSL (`build.gradle.kts`, `settings.gradle.kts`), not Groovy
 - **Package root:** `com.dgop92.ledger_v1`
+- **Comments:** none, Javadoc included, except `WHY:` comments for non-obvious reasons and tool directives (`NOPMD`, `spotless:off`)
 
 ## Security and Compliance
 

@@ -15,10 +15,6 @@ import java.util.UUID;
 import org.jdbi.v3.core.Jdbi;
 import org.junit.jupiter.api.Test;
 
-/**
- * Exercises {@code JdbiAccountRepository} against a real Postgres instance provisioned by Quarkus
- * Dev Services (Testcontainers) -- the repository is never mocked here.
- */
 @QuarkusTest
 class JdbiAccountRepositoryTest {
 
@@ -85,9 +81,8 @@ class JdbiAccountRepositoryTest {
 
   @Test
   void findAllOrdersById() {
-    // Fixed, deterministically-ordered ids (unlike random UUIDv4 test ids elsewhere in this
-    // class) so this test actually proves the repository's `ORDER BY id` clause, independent of
-    // insertion order or any real UuidV7IdGenerator behavior.
+    // WHY: fixed ids, unlike random ones, prove the ORDER BY id clause independently of insertion
+    // order.
     AccountId smallerId = new AccountId(UUID.fromString("00000000-0000-0000-0000-0000000000a1"));
     AccountId largerId = new AccountId(UUID.fromString("00000000-0000-0000-0000-0000000000a2"));
     accountRepository.save(new Account(largerId, "Order Test Larger", AccountType.ASSET));

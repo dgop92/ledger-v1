@@ -21,13 +21,6 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 
-/**
- * Looks up the original {@link Transaction}, inverts every entry's {@link Direction}, computes a
- * canonical payload hash that folds in the original's ID (so two reversals of different originals
- * with shape-identical inverted entries never collide under Idempotency-Key reuse), mints new IDs,
- * builds the reversal {@link Transaction} via {@link Transaction#balanced}, and appends it
- * atomically.
- */
 public final class ReverseTransactionUseCase {
 
   private final TransactionRepository transactionRepository;
@@ -58,9 +51,8 @@ public final class ReverseTransactionUseCase {
     }
 
     List<PostingPayload.Entry> payloadEntries = new ArrayList<>(original.entries().size() + 1);
-    // Synthetic marker entry folding the original transaction's ID into the hashed payload, so
-    // the persisted payload_hash is unique per original even when two originals' inverted
-    // entries happen to be shape-identical.
+    // WHY: this synthetic entry folds the original ID into the hashed payload, so reversals of two
+    // originals with identical inverted entries never share a payload hash.
     payloadEntries.add(
         new PostingPayload.Entry("original:" + originalId.value(), "REVERSAL_OF", 0L));
 
@@ -89,7 +81,7 @@ public final class ReverseTransactionUseCase {
     return transactionRepository.append(reversal, idempotencyKey);
   }
 
-  // The client-facing message replaces the parse failure; the cause adds nothing.
+  // WHY: the client-facing message replaces the parse failure; the cause adds nothing.
   @SuppressWarnings("PMD.PreserveStackTrace")
   private TransactionId parseTransactionId(String rawId) {
     if (rawId == null) {

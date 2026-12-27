@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<ruleset name="ledger-v1-comments"
+         xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+  <description>Comment ban. Violations fail the build.</description>
+
+  <rule name="NoComments" language="java" class="com.dgop92.ledger_v1.lint.NoCommentsRule"
+        message="Delete this comment, Javadoc included. Most code needs none: rename or extract instead. Keep it only if it explains a non-obvious reason the code cannot show, and then start it with WHY: .">
+    <description>Only WHY: comments and tool directives are allowed.</description>
+    <priority>2</priority>
+  </rule>
+</ruleset>

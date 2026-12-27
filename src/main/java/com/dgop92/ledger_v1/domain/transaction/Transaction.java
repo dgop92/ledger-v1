@@ -9,7 +9,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
-/** An immutable, balanced Transaction, constructible only via {@link #balanced}. */
 public final class Transaction {
 
   private static final int MIN_ENTRY_COUNT = 2;
@@ -30,12 +29,6 @@ public final class Transaction {
     this.originalTransactionId = originalTransactionId;
   }
 
-  /**
-   * Builds a Transaction from pre-generated IDs and drafts, validating that debits equal credits.
-   * Never generates any ID itself -- {@code id} and each {@link JournalEntryDraft}'s {@link
-   * JournalEntryId} must arrive already assigned by the caller. Delegates to the 5-arg overload
-   * with an empty {@code originalTransactionId} (i.e. this is not a reversal).
-   */
   public static Transaction balanced(
       TransactionId id,
       Instant postedAt,
@@ -44,12 +37,6 @@ public final class Transaction {
     return balanced(id, postedAt, accountIds, lines, Optional.empty());
   }
 
-  /**
-   * Builds a Transaction from pre-generated IDs and drafts, validating that debits equal credits.
-   * Never generates any ID itself -- {@code id} and each {@link JournalEntryDraft}'s {@link
-   * JournalEntryId} must arrive already assigned by the caller. {@code originalTransactionId}, when
-   * present, marks this Transaction as a reversal of the referenced original.
-   */
   public static Transaction balanced(
       TransactionId id,
       Instant postedAt,

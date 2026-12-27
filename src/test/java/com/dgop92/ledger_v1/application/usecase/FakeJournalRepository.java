@@ -6,7 +6,6 @@ import com.dgop92.ledger_v1.domain.transaction.JournalEntry;
 import java.util.ArrayList;
 import java.util.List;
 
-/** In-memory {@link JournalRepository} test double, shared across use case unit tests. */
 final class FakeJournalRepository implements JournalRepository {
 
   final List<JournalEntry> entries = new ArrayList<>();

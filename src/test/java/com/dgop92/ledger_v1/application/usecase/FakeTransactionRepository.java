@@ -11,15 +11,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * In-memory {@link TransactionRepository} test double, shared across use case unit tests.
- * Approximates {@code JdbiTransactionRepository}'s unique-constraint semantics closely enough to
- * exercise idempotent replay, idempotency conflict, and already-reversed detection without a real
- * database: an {@code original_transaction_id} already present among {@link #appended} is treated
- * like the DB's {@code uq_transactions_original_transaction_id} violation (checked first, mirroring
- * the insert order in the real repository), and a reused (key, operation) pair is treated like the
- * {@code uq_idempotency_keys_key_operation} violation.
- */
+// WHY: checks the already-reversed constraint before the idempotency one, mirroring the insert
+// order in JdbiTransactionRepository.
 final class FakeTransactionRepository implements TransactionRepository {
 
   final List<Transaction> appended = new ArrayList<>();

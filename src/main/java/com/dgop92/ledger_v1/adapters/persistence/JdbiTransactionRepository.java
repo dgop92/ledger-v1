@@ -25,7 +25,6 @@ import org.jdbi.v3.core.Jdbi;
 import org.jdbi.v3.core.mapper.RowMapper;
 import org.jdbi.v3.core.statement.PreparedBatch;
 
-/** JDBI3-backed implementation of {@link TransactionRepository}. */
 public final class JdbiTransactionRepository implements TransactionRepository {
 
   private static final String UNIQUE_VIOLATION_SQL_STATE = "23505";
@@ -57,8 +56,8 @@ public final class JdbiTransactionRepository implements TransactionRepository {
   private static final String SELECT_IDEMPOTENCY_KEY_SQL =
       "select payload_hash, transaction_id from idempotency_keys where key = :key and operation = :operation";
 
-  // DISTINCT is required: a Transaction may have multiple Journal Entry legs against the same
-  // Account, which would otherwise duplicate that transaction's id once per matching leg.
+  // WHY: a Transaction may have several Journal Entry legs on one Account, which would
+  // otherwise repeat its id once per leg.
   private static final String SELECT_TRANSACTION_IDS_BY_ACCOUNT_ID_SQL =
       "select distinct t.id from transactions t "
           + "join journal_entries je on je.transaction_id = t.id "
@@ -175,12 +174,6 @@ public final class JdbiTransactionRepository implements TransactionRepository {
         .execute();
   }
 
-  /**
-   * Resolves a unique-violation on (key, operation): re-fetches the existing row (including the
-   * persisted transaction ID) and compares payload hashes. Matching hash -> rehydrates and returns
-   * the original persisted Transaction with its true persisted IDs. Mismatched hash -> throws
-   * {@link IdempotencyConflictException}.
-   */
   private Transaction resolveIdempotencyConflict(IdempotencyKey idempotencyKey) {
     return jdbi.withHandle(
         handle -> {
@@ -207,15 +200,8 @@ public final class JdbiTransactionRepository implements TransactionRepository {
         });
   }
 
-  /**
-   * Resolves a unique-violation on {@code original_transaction_id}: this constraint fires at
-   * row-insert time, before an idempotency-key row would ever be written, so a legitimate REVERSE
-   * replay (same key, same original, same derived payload) must not be misclassified as {@link
-   * AlreadyReversedException}. Re-checks the idempotency-key row first: a matching hash means this
-   * is a replay, so the original persisted reversal is returned; a mismatched hash is an {@link
-   * IdempotencyConflictException}. Only when no idempotency-key row exists for this key+operation
-   * at all do we conclude the original has genuinely already been reversed by a different request.
-   */
+  // WHY: this constraint fires before the idempotency-key row is written, so a legitimate
+  // replay also lands here. Check that row first to avoid reporting it as AlreadyReversed.
   private Transaction resolveOriginalTransactionIdConflict(
       IdempotencyKey idempotencyKey, Transaction attemptedReversal) {
     return jdbi.withHandle(
@@ -249,11 +235,6 @@ public final class JdbiTransactionRepository implements TransactionRepository {
         });
   }
 
-  /**
-   * Rehydrates a {@link Transaction} from its persisted rows. The journal-entries SELECT includes
-   * the {@code id} column, so replay/reads reconstruct the exact persisted {@link JournalEntryId}s
-   * rather than minting new ones.
-   */
   private Transaction fetchTransaction(Handle handle, UUID transactionId) {
     TransactionHeader header =
         findTransactionHeader(handle, transactionId)
@@ -293,20 +274,12 @@ public final class JdbiTransactionRepository implements TransactionRepository {
         .findOne();
   }
 
-  /**
-   * A 23505 unique-violation can come from any unique constraint (including a near-impossible
-   * transactions/journal_entries primary-key collision). Only treat it as an idempotency conflict
-   * when it actually names the idempotency-key uniqueness constraint.
-   */
+  // WHY: a 23505 can come from any unique constraint, so match on the constraint name.
   private static boolean isIdempotencyKeyConstraintViolation(SQLException sqlException) {
     String message = sqlException.getMessage();
     return message != null && message.contains(IDEMPOTENCY_KEY_UNIQUE_CONSTRAINT);
   }
 
-  /**
-   * Only treat a 23505 unique-violation as an already-reversed conflict when it actually names the
-   * {@code original_transaction_id} uniqueness constraint.
-   */
   private static boolean isOriginalTransactionIdConstraintViolation(SQLException sqlException) {
     String message = sqlException.getMessage();
     return message != null && message.contains(ORIGINAL_TRANSACTION_ID_UNIQUE_CONSTRAINT);
