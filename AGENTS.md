@@ -34,7 +34,7 @@ Packages under `com.dgop92.ledger_v1`:
 - `adapters.{rest,persistence,idgen}` — implement ports / expose REST; REST exception mappers translate domain exceptions.
 - `app.config` — `AdapterConfig` wires ports and use cases manually via CDI `@Produces`; register new use cases/adapters there.
 
-Dependency direction (domain <- application <- adapters <- app) is enforced by `src/test/java/com/dgop92/ledger_v1/architecture/ArchitectureTest.java`.
+Dependency direction (domain <- application <- adapters <- app) is enforced by `src/test/java/com/dgop92/ledger_v1/architecture/ArchitectureTest.java`. Rules that need the source text, such as append-only ledger SQL, are in `SourceRulesTest.java` in the same folder.
 
 Schema changes go in new Flyway migrations under `src/main/resources/db/migration`; never edit applied ones.
 

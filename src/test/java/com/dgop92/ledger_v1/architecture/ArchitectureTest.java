@@ -42,4 +42,15 @@ class ArchitectureTest {
           .mayOnlyBeAccessedByLayers("App")
           .whereLayer("App")
           .mayNotBeAccessedByAnyLayer();
+
+  @ArchTest
+  static final ArchRule adaptersMustNotUseDtoSuffix =
+      noClasses()
+          .that()
+          .resideInAPackage("com.dgop92.ledger_v1.adapters..")
+          .should()
+          .haveNameMatching(".*(DTO|Dto)")
+          .because(
+              "payload classes are named for their role: rename this class to *Request or"
+                  + " *Response");
 }
