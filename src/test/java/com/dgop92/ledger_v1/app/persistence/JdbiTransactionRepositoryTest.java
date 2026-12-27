@@ -34,10 +34,6 @@ import java.util.stream.Collectors;
 import org.jdbi.v3.core.Jdbi;
 import org.junit.jupiter.api.Test;
 
-/**
- * Exercises {@code JdbiTransactionRepository} against a real Postgres instance provisioned by
- * Quarkus Dev Services (Testcontainers) -- the repository is never mocked here.
- */
 @QuarkusTest
 class JdbiTransactionRepositoryTest {
 
@@ -141,9 +137,8 @@ class JdbiTransactionRepositoryTest {
     Transaction firstResult =
         transactionRepository.append(firstAttempt, new IdempotencyKey(key, "POST", payloadHash));
 
-    // Simulate a client retry: same idempotency key + same payload hash, but a FRESH Transaction
-    // built with newly-generated (never persisted) IDs -- mirrors PostTransactionUseCase
-    // re-running end to end on a retried request.
+    // WHY: a real client retry re-runs PostTransactionUseCase, which builds new, never persisted
+    // IDs.
     Transaction secondAttempt = buildTransaction(debitAccount, creditAccount, 750);
     Transaction replayResult =
         transactionRepository.append(secondAttempt, new IdempotencyKey(key, "POST", payloadHash));

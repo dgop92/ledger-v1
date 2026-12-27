@@ -6,10 +6,6 @@ import com.dgop92.ledger_v1.domain.transaction.Transaction;
 import java.util.List;
 import java.util.Objects;
 
-/**
- * Returns every persisted {@link Transaction} referencing a given Account, in posting order,
- * unbounded. The Account's existence is not validated.
- */
 public final class ListTransactionsUseCase {
 
   private final TransactionRepository transactionRepository;

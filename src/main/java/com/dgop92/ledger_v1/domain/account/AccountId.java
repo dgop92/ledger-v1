@@ -3,7 +3,6 @@ package com.dgop92.ledger_v1.domain.account;
 import java.util.Objects;
 import java.util.UUID;
 
-/** Typed identifier for an {@link Account}. */
 public final class AccountId {
 
   private final UUID value;

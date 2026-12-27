@@ -20,28 +20,16 @@ import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
-/**
- * Validates a raw {@link PostTransactionCommand}, computes its canonical payload hash, assigns one
- * {@link JournalEntryId} per line (mirroring the single {@link TransactionId} it assigns), builds
- * the balanced {@link Transaction}, and appends it atomically.
- */
 public final class PostTransactionUseCase {
 
   private static final int MIN_ENTRY_COUNT = 2;
   private static final int MAX_ENTRY_COUNT = 100;
 
-  /**
-   * Keeps per-line amounts far below {@link Long#MAX_VALUE} so summing up to {@link
-   * #MAX_ENTRY_COUNT} entries can never overflow {@code Math.addExact} inside {@code
-   * Transaction.balanced}, turning a would-be {@link ArithmeticException} into a clean validation
-   * error instead.
-   */
+  // WHY: keeps the sum of MAX_ENTRY_COUNT amounts from overflowing Math.addExact in
+  // Transaction.balanced, so oversized input is a validation error, not an ArithmeticException.
   private static final long MAX_AMOUNT_MINOR_UNITS = Long.MAX_VALUE / MAX_ENTRY_COUNT;
 
-  /**
-   * Per-account currency is not modeled yet; every Money amount is minted in this fixed default
-   * currency.
-   */
+  // WHY: per-account currency is not modeled yet.
   private static final Currency DEFAULT_CURRENCY = Currency.getInstance("USD");
 
   private final TransactionRepository transactionRepository;
@@ -95,7 +83,7 @@ public final class PostTransactionUseCase {
     return transactionRepository.append(transaction, idempotencyKey);
   }
 
-  // The client-facing message replaces the parse failure; the cause adds nothing.
+  // WHY: the client-facing message replaces the parse failure; the cause adds nothing.
   @SuppressWarnings("PMD.PreserveStackTrace")
   private AccountId parseAccountId(String rawAccountId) {
     if (rawAccountId == null) {
@@ -108,7 +96,7 @@ public final class PostTransactionUseCase {
     }
   }
 
-  // The client-facing message replaces the parse failure; the cause adds nothing.
+  // WHY: the client-facing message replaces the parse failure; the cause adds nothing.
   @SuppressWarnings("PMD.PreserveStackTrace")
   private Direction parseDirection(String rawDirection) {
     if (rawDirection == null) {
@@ -121,7 +109,7 @@ public final class PostTransactionUseCase {
     }
   }
 
-  // The client-facing message replaces the parse failure; the cause adds nothing.
+  // WHY: the client-facing message replaces the parse failure; the cause adds nothing.
   @SuppressWarnings("PMD.PreserveStackTrace")
   private long validateAmount(BigDecimal rawAmount) {
     if (rawAmount == null) {

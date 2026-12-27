@@ -13,7 +13,6 @@ import java.util.UUID;
 import org.jdbi.v3.core.Jdbi;
 import org.jdbi.v3.core.mapper.RowMapper;
 
-/** JDBI3-backed implementation of {@link JournalRepository}. */
 public final class JdbiJournalRepository implements JournalRepository {
 
   private static final String SELECT_BY_ACCOUNT_ID_SQL =

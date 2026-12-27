@@ -6,7 +6,6 @@ import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.ext.ExceptionMapper;
 import jakarta.ws.rs.ext.Provider;
 
-/** Maps {@link AlreadyReversedException} to a 409 RFC 7807 Problem Details response. */
 @Provider
 public final class AlreadyReversedExceptionMapper
     implements ExceptionMapper<AlreadyReversedException> {

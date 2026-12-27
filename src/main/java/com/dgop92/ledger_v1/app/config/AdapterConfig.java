@@ -22,7 +22,6 @@ import javax.sql.DataSource;
 import org.jdbi.v3.core.Jdbi;
 import org.jdbi.v3.postgres.PostgresPlugin;
 
-/** CDI wiring binding domain ports to their adapter implementations. */
 public class AdapterConfig {
 
   @Produces

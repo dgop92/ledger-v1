@@ -6,7 +6,6 @@ import com.dgop92.ledger_v1.domain.exception.AccountNotFoundException;
 import com.dgop92.ledger_v1.domain.port.AccountRepository;
 import java.util.Objects;
 
-/** Looks up a single {@link Account} by ID, throwing {@link AccountNotFoundException} if absent. */
 public final class GetAccountUseCase {
 
   private final AccountRepository accountRepository;

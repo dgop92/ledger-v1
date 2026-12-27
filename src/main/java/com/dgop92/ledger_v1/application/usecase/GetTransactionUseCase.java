@@ -6,10 +6,6 @@ import com.dgop92.ledger_v1.domain.transaction.Transaction;
 import com.dgop92.ledger_v1.domain.transaction.TransactionId;
 import java.util.Objects;
 
-/**
- * Looks up a single {@link Transaction} by ID, throwing {@link TransactionNotFoundException} if
- * absent.
- */
 public final class GetTransactionUseCase {
 
   private final TransactionRepository transactionRepository;

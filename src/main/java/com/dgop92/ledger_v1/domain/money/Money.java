@@ -3,7 +3,6 @@ package com.dgop92.ledger_v1.domain.money;
 import java.util.Currency;
 import java.util.Objects;
 
-/** An immutable monetary amount in integer minor units. Never floating point. */
 public final class Money {
 
   private final long amountMinorUnits;
@@ -22,7 +21,6 @@ public final class Money {
     return currency;
   }
 
-  /** Adds {@code other} to this amount, requiring a matching currency and overflow-checked. */
   public Money add(Money other) {
     Objects.requireNonNull(other, "other must not be null");
     if (!currency.equals(other.currency)) {

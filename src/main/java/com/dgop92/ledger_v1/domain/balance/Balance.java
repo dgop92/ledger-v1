@@ -8,7 +8,6 @@ import java.util.Currency;
 import java.util.List;
 import java.util.Objects;
 
-/** An Account's financial position, computed at query time from its raw Journal Entries. */
 public record Balance(AccountId accountId, Money amount) {
 
   public Balance {
@@ -16,17 +15,6 @@ public record Balance(AccountId accountId, Money amount) {
     Objects.requireNonNull(amount, "amount must not be null");
   }
 
-  /**
-   * Sums {@code entries} for {@code accountId}, applying {@code accountType}'s normal-balance
-   * direction: an entry increases the balance when its {@link
-   * com.dgop92.ledger_v1.domain.transaction.Direction} matches the account type's {@link
-   * AccountType.NormalBalance} (compared by name), otherwise it decreases the balance.
-   * Overflow-checked long arithmetic throughout ({@code Math.addExact}/{@code Math.subtractExact});
-   * never floating point.
-   *
-   * <p>When {@code entries} is empty, returns a zero Balance in {@code zeroCurrency}. Otherwise the
-   * resulting Money is denominated in the entries' (single, shared) currency.
-   */
   public static Balance computeFrom(
       AccountId accountId,
       List<JournalEntry> entries,

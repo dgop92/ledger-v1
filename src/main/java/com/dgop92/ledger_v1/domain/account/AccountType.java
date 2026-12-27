@@ -1,6 +1,5 @@
 package com.dgop92.ledger_v1.domain.account;
 
-/** The set of allowed account types, each with a fixed normal-balance direction. */
 public enum AccountType {
   ASSET(NormalBalance.DEBIT),
   LIABILITY(NormalBalance.CREDIT),
@@ -18,7 +17,6 @@ public enum AccountType {
     return normalBalance;
   }
 
-  /** The side of the ledger on which an account type's balance normally increases. */
   public enum NormalBalance {
     DEBIT,
     CREDIT

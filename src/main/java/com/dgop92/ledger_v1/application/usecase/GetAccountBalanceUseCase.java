@@ -11,16 +11,9 @@ import java.util.Currency;
 import java.util.List;
 import java.util.Objects;
 
-/**
- * Resolves an {@link Account} by ID (throwing {@link AccountNotFoundException} if absent), fetches
- * its raw {@link JournalEntry} list, and computes its current {@link Balance} at query time.
- */
 public final class GetAccountBalanceUseCase {
 
-  /**
-   * Per-account currency is not modeled yet; an Account with no Journal Entries returns a zero
-   * Balance minted in this fixed default currency.
-   */
+  // WHY: per-account currency is not modeled yet.
   private static final Currency DEFAULT_CURRENCY = Currency.getInstance("USD");
 
   private final AccountRepository accountRepository;

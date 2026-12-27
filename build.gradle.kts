@@ -125,6 +125,51 @@ pmd {
 
 tasks.named("pmdTest") { enabled = false }
 
+// Comment ban: a custom PMD rule that fails the build, unlike the report-only ruleset above.
+val lintRules: SourceSet by sourceSets.creating
+val lintRulesTest: SourceSet by sourceSets.creating {
+    compileClasspath += lintRules.output
+    runtimeClasspath += lintRules.output
+}
+
+dependencies {
+    val pmdVersion = pmd.toolVersion
+    "lintRulesImplementation"("net.sourceforge.pmd:pmd-java:$pmdVersion")
+    // Declaring any `pmd` dependency replaces Gradle's defaults, so pmd-ant and pmd-java are listed.
+    "pmd"("net.sourceforge.pmd:pmd-ant:$pmdVersion")
+    "pmd"("net.sourceforge.pmd:pmd-java:$pmdVersion")
+    "pmd"(lintRules.output)
+
+    "lintRulesTestImplementation"(enforcedPlatform("$quarkusPlatformGroupId:$quarkusPlatformArtifactId:$quarkusPlatformVersion"))
+    "lintRulesTestImplementation"("net.sourceforge.pmd:pmd-java:$pmdVersion")
+    "lintRulesTestImplementation"("org.junit.jupiter:junit-jupiter")
+    "lintRulesTestRuntimeOnly"("org.junit.platform:junit-platform-launcher")
+}
+
+tasks.named("pmdLintRules") { enabled = false }
+tasks.named("pmdLintRulesTest") { enabled = false }
+
+val pmdComments =
+    tasks.register<Pmd>("pmdComments") {
+        group = "verification"
+        description = "Fails on any Java comment other than WHY: and tool directives."
+        sourceSets.forEach { source(it.allJava) }
+        classpath = files()
+        ruleSetFiles = files("config/pmd/comments-ruleset.xml")
+        ruleSets = emptyList()
+        ignoreFailures = false
+    }
+
+val lintRulesUnitTest =
+    tasks.register<Test>("lintRulesTest") {
+        group = "verification"
+        description = "Unit tests of the custom PMD rules."
+        testClassesDirs = lintRulesTest.output.classesDirs
+        classpath = lintRulesTest.runtimeClasspath
+    }
+
+tasks.check { dependsOn(pmdComments, lintRulesUnitTest) }
+
 // Mutation testing (Pitest) is advisory: a custom task, not part of check/build, never gated.
 // See docs/adr/0005. Versions are pinned explicitly.
 val pitestTool by configurations.creating {

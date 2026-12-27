@@ -7,10 +7,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
-/**
- * The canonical, hashable shape of a Transaction's raw posting fields, computed from raw request
- * fields before any domain object is constructed. Reusable by the reversal flow.
- */
+// WHY: hashes raw request fields, not domain objects, because a retry generates new IDs.
 public record PostingPayload(List<Entry> entries) {
 
   public PostingPayload {
@@ -18,7 +15,6 @@ public record PostingPayload(List<Entry> entries) {
     entries = List.copyOf(entries);
   }
 
-  /** SHA-256 over {@code accountId|direction|amountMinorUnits} per entry, hex-lowercase. */
   public String canonicalHash() {
     String canonical =
         entries.stream()
@@ -39,7 +35,6 @@ public record PostingPayload(List<Entry> entries) {
     }
   }
 
-  /** A single raw entry line, in client-submission order. */
   public record Entry(String accountId, String direction, long amountMinorUnits) {
 
     public Entry {

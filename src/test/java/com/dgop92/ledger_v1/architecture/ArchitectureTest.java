@@ -8,7 +8,6 @@ import com.tngtech.archunit.junit.ArchTest;
 import com.tngtech.archunit.lang.ArchRule;
 import com.tngtech.archunit.library.Architectures;
 
-/** Enforces AD-1 (domain-first boundary) and AD-2 (layered dependency direction). */
 @AnalyzeClasses(
     packages = "com.dgop92.ledger_v1",
     importOptions = ImportOption.DoNotIncludeTests.class)

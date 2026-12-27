@@ -3,7 +3,6 @@ package com.dgop92.ledger_v1.domain.transaction;
 import java.util.Objects;
 import java.util.UUID;
 
-/** Typed identifier for a {@link JournalEntry}. */
 public final class JournalEntryId {
 
   private final UUID value;

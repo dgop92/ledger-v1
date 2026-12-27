@@ -4,7 +4,6 @@ import com.dgop92.ledger_v1.domain.account.AccountId;
 import com.dgop92.ledger_v1.domain.money.Money;
 import java.util.Objects;
 
-/** A persisted line of a {@link Transaction}. */
 public record JournalEntry(
     JournalEntryId id, AccountId accountId, Direction direction, Money amount) {
 
